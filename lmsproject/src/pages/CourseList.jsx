@@ -1,24 +1,44 @@
-const CourseList = () => {
+import React from "react";
+import "./CourseList.css";
 
-  const dummyCourses = [
-    { id: "C101", name: "DSA" },
-    { id: "C102", name: "React" },
-    { id: "C103", name: "Node.js" }
-  ];
-
+const CourseList = ({ courses }) => {
   return (
-    <div>
+    <div className="course-list-container">
       <h2>Course List</h2>
-
-      <ul>
-        {dummyCourses.map((c) => (
-          <li key={c.id}>
-            {c.id} — {c.name}
-          </li>
-        ))}
-      </ul>
+      <table className="course-table">
+        <thead>
+          <tr>
+            <th>Course ID</th>
+            <th>Course Name</th>
+            <th>Description</th>
+            <th>Duration (Hours)</th>
+            <th>Min Enrollment</th>
+            <th>Max Enrollment</th>
+            <th>Created At</th>
+          </tr>
+        </thead>
+        <tbody>
+          {courses && courses.length > 0 ? (
+            courses.map((course, index) => (
+              <tr key={index}>
+                <td>{course.courseId}</td>
+                <td>{course.courseName}</td>
+                <td>{course.description}</td>
+                <td>{course.duration}</td>
+                <td>{course.minEnrollment}</td>
+                <td>{course.maxEnrollment}</td>
+                <td>{course.createdAt}</td>
+              </tr>
+            ))
+          ) : (
+            <tr>
+              <td colSpan="7">No courses available</td>
+            </tr>
+          )}
+        </tbody>
+      </table>
     </div>
   );
-}
+};
 
-export default CourseList
+export default CourseList;
